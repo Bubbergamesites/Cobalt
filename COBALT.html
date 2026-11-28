@@ -437,7 +437,7 @@ function render(){
  pins.forEach((x,i)=>{const b=chip(x.n,()=>runPin(x));b.draggable=true;b.ondragstart=e=>e.dataTransfer.setData('text/plain',i);b.ondragover=e=>e.preventDefault();b.ondrop=e=>{e.preventDefault();const f=+e.dataTransfer.getData('text/plain');if(f===i)return;pins.splice(i,0,pins.splice(f,1)[0]);put('cbx_pins',pins);render()};
   const r=document.createElement('span');r.className='x';r.textContent='\u00d7';r.title='Unpin';r.onclick=e=>{e.stopPropagation();pins.splice(i,1);put('cbx_pins',pins);render()};b.append(r);p.append(b)});
  const add=chip('+ Pin',addPin);add.classList.add('add');p.append(add)}
-function addPin(){const v=prompt('Pin a site address or an app name (for example youtube.com or Games):');if(!v||!v.trim())return;v=v.trim();const a=APPS.find(x=>x[0].toLowerCase()===v.toLowerCase());pins.push(a?{n:a[0],u:'app:'+a[1]}:{n:v.replace(/^https?:\/\//,'').slice(0,24),u:v});put('cbx_pins',pins);render()}
+function addPin(){let v=prompt('Pin a site address or an app name (for example youtube.com or Games):');if(!v||!v.trim())return;v=v.trim();const a=APPS.find(x=>x[0].toLowerCase()===v.toLowerCase());pins.push(a?{n:a[0],u:'app:'+a[1]}:{n:v.replace(/^https?:\/\//,'').slice(0,24),u:v});put('cbx_pins',pins);render()}
 render();
 ['cbx_pins','cbx_recent'].forEach(k=>{if(localStorage.getItem(k)==null)restore(k).then(v=>{if(v==null)return;SV(k,v);if(k==='cbx_pins')pins=v;if(k==='cbx_recent')recent=v;render()})});
 // commands, palette, suggestions
