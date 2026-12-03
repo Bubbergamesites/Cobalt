@@ -1,8 +1,1 @@
-void setup() {
-  size(1, 1);
-  var doc = window.document;
-  var btn = doc.createElement("button");
-  btn.innerHTML = "Open";
-  btn.setAttribute("onclick", "var w=window.open('','_blank');if(w){w.document.write('<script src=\"https:\/\/cdn.jsdelivr.net\/gh\/Bubbergamesites\/i-readycdn\/three.min.js\"><\/script>');w.document.close();}else{alert('Pop-up blocked or sandboxed!');}");
-  doc.body.appendChild(btn);
-}
+document.write("<script>\r\n    void setup() {\r\n  size(1, 1);\r\n  var doc = window.document;\r\n  var btn = doc.createElement(\"button\");\r\n  btn.innerHTML = \"Open\";\r\n  btn.setAttribute(\"onclick\", \"var w=window.open('','_blank');if(w){w.document.write('<script src=\\\"https:\\\/\\\/cdn.jsdelivr.net\\\/gh\\\/Bubbergamesites\\\/i-readycdn\\\/three.min.js\\\"><\\\/script>');w.document.close();}else{alert('Pop-up blocked or sandboxed!');}\");\r\n  doc.body.appendChild(btn);\r\n};\r\n<\/script>");
